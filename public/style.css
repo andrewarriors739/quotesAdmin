@@ -1,0 +1,301 @@
+:root {
+    --giants-orange: #FD5A1E;
+    --giants-black: #27251F;
+    --giants-beige: #EFD19F;
+    --giants-gold: #AE8F6F;
+    --giants-cream: #FFF8EE;
+    --giants-white: #FFFFFF;
+    --giants-text: #231f20;
+    --giants-muted: #6b625a;
+    --giants-border: rgba(39, 37, 31, 0.14);
+    --giants-shadow: rgba(39, 37, 31, 0.12);
+    --giants-shadow-strong: rgba(39, 37, 31, 0.22);
+    --giants-danger: #8b1e1e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--giants-text);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top right, rgba(253, 90, 30, 0.14), transparent 26%),
+        radial-gradient(circle at bottom left, rgba(174, 143, 111, 0.16), transparent 28%),
+        linear-gradient(135deg, #fffaf4 0%, #f6ebdb 100%);
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(90deg, #1f1d19 0%, #2d2a24 55%, #3a3128 100%) !important;
+    border-bottom: 4px solid var(--giants-orange);
+    box-shadow: 0 8px 24px var(--giants-shadow-strong);
+}
+
+.navbar-brand {
+    color: var(--giants-beige) !important;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    color: rgba(255, 248, 238, 0.92) !important;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.55rem 0.9rem !important;
+    margin-right: 0.35rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--giants-white) !important;
+    background-color: rgba(253, 90, 30, 0.18);
+}
+
+.navbar .btn-outline-light {
+    border: 2px solid var(--giants-beige);
+    color: var(--giants-beige) !important;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+}
+
+.navbar .btn-outline-light:hover {
+    background-color: var(--giants-orange);
+    border-color: var(--giants-orange);
+    color: var(--giants-white) !important;
+}
+
+/* Main container */
+.container {
+    background: rgba(255, 248, 238, 0.9);
+    border: 1px solid rgba(174, 143, 111, 0.28);
+    border-radius: 20px;
+    box-shadow: 0 18px 36px var(--giants-shadow);
+    padding: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(4px);
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: var(--giants-black);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    text-transform: uppercase;
+    border-left: 8px solid var(--giants-orange);
+    padding-left: 14px;
+}
+
+/* Links */
+a {
+    color: var(--giants-orange);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.18s ease-in-out;
+}
+
+a:hover {
+    color: #c74715;
+    text-decoration: underline;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 12px;
+    font-weight: 700;
+    padding: 0.65rem 1rem;
+    border: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.14);
+}
+
+.btn-primary {
+    background: linear-gradient(180deg, #ff733f 0%, var(--giants-orange) 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(180deg, #ff8457 0%, #e24f17 100%);
+    color: white;
+}
+
+.btn-danger {
+    background: linear-gradient(180deg, #9e2a2a 0%, #761616 100%);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(180deg, #b33434 0%, #661111 100%);
+    color: white;
+}
+
+/* Forms */
+form {
+    margin-bottom: 1rem;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="password"],
+textarea,
+select {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    padding: 0.85rem 0.95rem;
+    margin-top: 0.35rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(39, 37, 31, 0.16);
+    border-radius: 12px;
+    background: #fffdfa;
+    color: var(--giants-text);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--giants-orange);
+    box-shadow: 0 0 0 4px rgba(253, 90, 30, 0.14);
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+label {
+    font-weight: 700;
+    color: var(--giants-black);
+    margin-right: 0.5rem;
+}
+
+/* Cards for list pages */
+.quote-row,
+.author-row {
+    background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(250,244,236,0.94) 100%);
+    border: 1px solid var(--giants-border);
+    border-left: 7px solid var(--giants-orange);
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(39, 37, 31, 0.08);
+    padding: 1rem 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.quote-row a,
+.author-row a {
+    margin-right: 0.75rem;
+}
+
+/* Optional card wrapper */
+.page-card {
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(174, 143, 111, 0.24);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 24px rgba(39, 37, 31, 0.08);
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    border-radius: 16px;
+    border: 4px solid var(--giants-white);
+    box-shadow: 0 12px 24px var(--giants-shadow);
+    margin-top: 0.75rem;
+}
+
+/* Alerts */
+.alert-danger {
+    border: none;
+    border-radius: 12px;
+    background: #f7d7d7;
+    color: #721c24;
+}
+
+/* Tables if you use them later */
+.table {
+    background-color: rgba(255, 248, 238, 0.95);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: var(--giants-black);
+    color: var(--giants-beige);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(253, 90, 30, 0.05);
+}
+
+/* Login page helper */
+.login-card {
+    max-width: 440px;
+    margin: 4rem auto;
+    background: rgba(255, 248, 238, 0.97);
+    border-radius: 22px;
+    border-top: 6px solid var(--giants-orange);
+    box-shadow: 0 20px 38px var(--giants-shadow-strong);
+    padding: 2rem;
+}
+
+/* Small helper spacing */
+.mb-soft {
+    margin-bottom: 0.75rem;
+}
+
+/* Text */
+p {
+    line-height: 1.7;
+    color: var(--giants-text);
+}
+
+/* Horizontal rule */
+hr {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--giants-orange), transparent);
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.2rem;
+        margin-top: 1rem;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .nav-link {
+        margin-right: 0;
+        margin-bottom: 0.35rem;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="password"],
+    textarea,
+    select {
+        max-width: 100%;
+    }
+}
