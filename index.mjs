@@ -154,12 +154,55 @@ app.post('/deleteAuthor', async (req, res) => {
 
 });
 //route to display the form to add a new quote
-app.get('/addQuote', (req, res) => {
+//route to display the form to add a new quote
+app.get('/addQuote', async (req, res) => {
 
-    //get list of authors
-    //get list of categories
+    let sql1 = `SELECT authorId, firstName, lastName
+                FROM authors
+                ORDER BY lastName`;
+    const [authorList] = await pool.query(sql1);
 
-   res.render('addQuote.ejs')
+    let sql2 = `SELECT DISTINCT category
+                FROM quotes
+                ORDER BY category`;
+    const [categoryList] = await pool.query(sql2);
+
+   res.render('addQuote.ejs', { authorList, categoryList })
+});
+
+//route to save the quote info into the database
+app.post('/addQuote', async (req, res) => {
+    let quote = req.body.quote;
+    let category = req.body.category;
+    let authorId = req.body.authorId;
+
+    let sql = `INSERT INTO quotes
+               (quote, authorId, category)
+               VALUES
+               (?, ?, ?)`;
+
+    let sqlParams = [quote, authorId, category];
+    await pool.query(sql, sqlParams);
+
+    res.redirect('/quotes');
+});
+
+app.post('/updateQuote', async (req, res) => {
+    let quote = req.body.quote;
+    let category = req.body.category;
+    let authorId = req.body.authorId;
+    let quoteId = req.body.quoteId;
+
+    let sql = `UPDATE quotes
+               SET quote = ?,
+                   category = ?,
+                   authorId = ?
+               WHERE quoteId = ?`;
+
+    let sqlParams = [quote, category, authorId, quoteId];
+    await pool.query(sql, sqlParams);
+
+    res.redirect('/quotes');
 });
 
 
