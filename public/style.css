@@ -1,4 +1,5 @@
 :root {
+    /* Main San Francisco Giants color palette used across the whole admin site. */
     --giants-orange: #FD5A1E;
     --giants-black: #27251F;
     --giants-beige: #EFD19F;
@@ -14,6 +15,7 @@
 }
 
 * {
+    /* Makes width and height calculations easier by including padding and border inside the element box. */
     box-sizing: border-box;
 }
 
@@ -22,6 +24,8 @@ body {
     min-height: 100vh;
     color: var(--giants-text);
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Layered gradient background that gives the app a warm Giants-themed look. */
     background:
         radial-gradient(circle at top right, rgba(253, 90, 30, 0.14), transparent 26%),
         radial-gradient(circle at bottom left, rgba(174, 143, 111, 0.16), transparent 28%),
@@ -30,12 +34,14 @@ body {
 
 /* Navbar */
 .navbar {
+    /* Dark gradient navbar with an orange accent border at the bottom. */
     background: linear-gradient(90deg, #1f1d19 0%, #2d2a24 55%, #3a3128 100%) !important;
     border-bottom: 4px solid var(--giants-orange);
     box-shadow: 0 8px 24px var(--giants-shadow-strong);
 }
 
 .navbar-brand {
+    /* Styles the app title in the navbar to look bold and branded. */
     color: var(--giants-beige) !important;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -43,6 +49,7 @@ body {
 }
 
 .nav-link {
+    /* Styles the navigation links and gives them a smooth hover effect. */
     color: rgba(255, 248, 238, 0.92) !important;
     font-weight: 600;
     border-radius: 10px;
@@ -58,6 +65,7 @@ body {
 }
 
 .navbar .btn-outline-light {
+    /* Styles the logout button as a rounded outline button. */
     border: 2px solid var(--giants-beige);
     color: var(--giants-beige) !important;
     font-weight: 700;
@@ -73,6 +81,7 @@ body {
 
 /* Main container */
 .container {
+    /* Creates a soft card-like content area with rounded corners and blur. */
     background: rgba(255, 248, 238, 0.9);
     border: 1px solid rgba(174, 143, 111, 0.28);
     border-radius: 20px;
@@ -85,6 +94,7 @@ body {
 
 /* Headings */
 h1, h2, h3 {
+    /* Makes headings darker, bolder, and more visually prominent. */
     color: var(--giants-black);
     font-weight: 800;
     letter-spacing: 0.02em;
@@ -92,6 +102,7 @@ h1, h2, h3 {
 }
 
 h1 {
+    /* Gives main page headings the orange left border accent. */
     text-transform: uppercase;
     border-left: 8px solid var(--giants-orange);
     padding-left: 14px;
@@ -99,6 +110,7 @@ h1 {
 
 /* Links */
 a {
+    /* Styles text links with the Giants orange color. */
     color: var(--giants-orange);
     font-weight: 700;
     text-decoration: none;
@@ -112,6 +124,7 @@ a:hover {
 
 /* Buttons */
 .btn {
+    /* Shared button styles used by all Bootstrap-styled buttons. */
     border-radius: 12px;
     font-weight: 700;
     padding: 0.65rem 1rem;
@@ -125,6 +138,7 @@ a:hover {
 }
 
 .btn-primary {
+    /* Orange gradient used for main action buttons like Add and Update. */
     background: linear-gradient(180deg, #ff733f 0%, var(--giants-orange) 100%);
     color: white;
 }
@@ -135,6 +149,7 @@ a:hover {
 }
 
 .btn-danger {
+    /* Red gradient used for destructive actions like Delete. */
     background: linear-gradient(180deg, #9e2a2a 0%, #761616 100%);
     color: white;
 }
@@ -146,6 +161,7 @@ a:hover {
 
 /* Forms */
 form {
+    /* Adds spacing below each form block. */
     margin-bottom: 1rem;
 }
 
@@ -154,6 +170,7 @@ input[type="date"],
 input[type="password"],
 textarea,
 select {
+    /* Gives form fields a clean full-width look with rounded corners. */
     display: block;
     width: 100%;
     max-width: 700px;
@@ -170,17 +187,20 @@ select {
 input:focus,
 textarea:focus,
 select:focus {
+    /* Orange glow effect when a user clicks into a field. */
     outline: none;
     border-color: var(--giants-orange);
     box-shadow: 0 0 0 4px rgba(253, 90, 30, 0.14);
 }
 
 textarea {
+    /* Makes textarea taller by default and resizable only vertically. */
     min-height: 140px;
     resize: vertical;
 }
 
 label {
+    /* Makes form labels bold and easier to read. */
     font-weight: 700;
     color: var(--giants-black);
     margin-right: 0.5rem;
@@ -189,6 +209,7 @@ label {
 /* Cards for list pages */
 .quote-row,
 .author-row {
+    /* Optional card style for wrapping quote or author rows if you use these classes later. */
     background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(250,244,236,0.94) 100%);
     border: 1px solid var(--giants-border);
     border-left: 7px solid var(--giants-orange);
@@ -200,11 +221,13 @@ label {
 
 .quote-row a,
 .author-row a {
+    /* Adds spacing between action links inside row cards. */
     margin-right: 0.75rem;
 }
 
 /* Optional card wrapper */
 .page-card {
+    /* Reusable soft card container for future sections or grouped content. */
     background: rgba(255,255,255,0.72);
     border: 1px solid rgba(174, 143, 111, 0.24);
     border-radius: 18px;
@@ -214,6 +237,7 @@ label {
 
 /* Images */
 img {
+    /* Styles author portrait previews with rounded corners, border, and shadow. */
     max-width: 100%;
     border-radius: 16px;
     border: 4px solid var(--giants-white);
@@ -223,6 +247,7 @@ img {
 
 /* Alerts */
 .alert-danger {
+    /* Custom styling for login or form error messages. */
     border: none;
     border-radius: 12px;
     background: #f7d7d7;
@@ -231,22 +256,26 @@ img {
 
 /* Tables if you use them later */
 .table {
+    /* Base table styling for any future Bootstrap tables. */
     background-color: rgba(255, 248, 238, 0.95);
     border-radius: 16px;
     overflow: hidden;
 }
 
 .table thead {
+    /* Styles table header rows with dark background and beige text. */
     background-color: var(--giants-black);
     color: var(--giants-beige);
 }
 
 .table-striped tbody tr:nth-of-type(odd) {
+    /* Adds a soft striped effect to alternate table rows. */
     background-color: rgba(253, 90, 30, 0.05);
 }
 
 /* Login page helper */
 .login-card {
+    /* Optional helper class for a custom login card layout. */
     max-width: 440px;
     margin: 4rem auto;
     background: rgba(255, 248, 238, 0.97);
@@ -258,17 +287,20 @@ img {
 
 /* Small helper spacing */
 .mb-soft {
+    /* Utility class for softer bottom spacing. */
     margin-bottom: 0.75rem;
 }
 
 /* Text */
 p {
+    /* Improves readability for normal paragraph text. */
     line-height: 1.7;
     color: var(--giants-text);
 }
 
 /* Horizontal rule */
 hr {
+    /* Creates a soft orange fading divider line. */
     border: 0;
     height: 2px;
     background: linear-gradient(to right, var(--giants-orange), transparent);
@@ -278,15 +310,18 @@ hr {
 /* Responsive */
 @media (max-width: 768px) {
     .container {
+        /* Reduces padding on smaller screens for better mobile spacing. */
         padding: 1.2rem;
         margin-top: 1rem;
     }
 
     h1 {
+        /* Slightly shrinks the main heading on tablets and phones. */
         font-size: 1.6rem;
     }
 
     .nav-link {
+        /* Adjusts nav link spacing when the navbar stacks vertically. */
         margin-right: 0;
         margin-bottom: 0.35rem;
     }
@@ -296,6 +331,7 @@ hr {
     input[type="password"],
     textarea,
     select {
+        /* Lets form controls use the full width of smaller screens. */
         max-width: 100%;
     }
 }

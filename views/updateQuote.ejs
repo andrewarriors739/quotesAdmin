@@ -8,11 +8,13 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <!-- Shared navigation bar partial. -->
     <%- include('partials/navbar') %>
 
     <div class="container">
         <h1>Update Quote</h1>
 
+        <!-- Hidden quoteId tells the server which quote record should be updated. -->
         <form action="/updateQuote" method="POST">
             <input type="hidden" name="quoteId" value="<%= quoteInfo[0].quoteId %>">
 
@@ -21,16 +23,20 @@
             Category:
             <select name="category">
                 <option value="">Select Category</option>
+
+                <!-- Builds the category dropdown and marks the current category as selected. -->
                 <% for (let i of categoryList) { %>
-                    <option <%=(quoteInfo[0].category == i.category)?"selected":""%> value="<%=i.category%>"><%=i.category%></option>
+                    <option <%=(quoteInfo[0].category == i.category) ? "selected" : ""%> value="<%=i.category%>"><%=i.category%></option>
                 <% } %>
             </select><br>
 
             Author:
             <select name="authorId">
                 <option value="">Select Author</option>
+
+                <!-- Builds the author dropdown and marks the current author as selected. -->
                 <% for (let i of authorList) { %>
-                    <option <%=(quoteInfo[0].authorId == i.authorId)?"selected":""%> value="<%=i.authorId%>"><%=i.firstName%> <%=i.lastName%></option>
+                    <option <%=(quoteInfo[0].authorId == i.authorId) ? "selected" : ""%> value="<%=i.authorId%>"><%=i.firstName%> <%=i.lastName%></option>
                 <% } %>
             </select><br>
 

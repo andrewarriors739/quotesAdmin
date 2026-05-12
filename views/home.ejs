@@ -8,23 +8,28 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <!-- Shared navigation bar partial — renders the top nav with Home, Authors, Quotes links and the Logout button. -->
     <%- include('partials/navbar') %>
 
     <div class="container">
         <h1>Admin Section</h1>
 
+        <!-- Navigates to /addAuthor — renders the blank "Add New Author" form. -->
         <form action="/addAuthor" method="GET">
             <button class="btn btn-primary mb-2">Add Authors</button>
         </form>
 
+        <!-- Navigates to /addQuote — renders the blank "Add New Quote" form. -->
         <form action="/addQuote">
             <button class="btn btn-primary mb-2">Add Quotes</button>
         </form>
 
+        <!-- Navigates to /authors — displays the list of all authors. -->
         <form action="/authors" method="GET">
             <button class="btn btn-primary mb-2">All Authors</button>
         </form>
 
+        <!-- Navigates to /quotes — displays the list of all quotes. -->
         <form action="/quotes">
             <button class="btn btn-primary mb-2">All Quotes</button>
         </form>

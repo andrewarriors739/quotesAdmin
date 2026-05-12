@@ -8,25 +8,35 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <!-- Shared navigation bar partial. -->
     <%- include('partials/navbar') %>
 
     <div class="container">
         <h1>Updating Author</h1>
 
+        <!-- Hidden authorId tells the server which author record should be updated. -->
         <form action="/updateAuthor" method="POST">
             <input type="hidden" name="authorId" value="<%= authorInfo[0].authorId %>">
+
             First Name: <input type="text" name="firstName" value="<%= authorInfo[0].firstName %>"> <br>
             Last Name: <input type="text" name="lastName" value="<%= authorInfo[0].lastName %>"> <br>
+
+            <!-- ISOdob and ISOdod are formatted in the server query so they work inside HTML date inputs. -->
             Date of Birth: <input type="date" name="dob" value="<%= authorInfo[0].ISOdob %>"> <br>
             Date of Death: <input type="date" name="dod" value="<%= authorInfo[0].ISOdod %>"> <br>
+
             Sex:
             <label><input type="radio" <% if (authorInfo[0].sex=='F') { %> checked <% } %> value="F" name="sex"> F</label>
             <label><input type="radio" <%=(authorInfo[0].sex=='M')?"checked":""%> value="M" name="sex"> M</label> <br>
+
             Biography: <textarea name="bio"><%= authorInfo[0].biography %></textarea> <br>
             Profession: <input type="text" name="profession" value="<%= authorInfo[0].profession %>"> <br>
             Country: <input type="text" name="country" value="<%= authorInfo[0].country %>"> <br>
             Portrait URL: <input type="text" name="portrait" value="<%= authorInfo[0].portrait %>"> <br>
+
+            <!-- Shows a live preview of the current portrait URL so the admin can see the image before saving. -->
             Portrait Preview: <img src="<%= authorInfo[0].portrait %>" alt="Portrait" width="200" height="200"> <br>
+
             <button class="btn btn-primary mt-2">Update Author!</button>
         </form>
     </div>

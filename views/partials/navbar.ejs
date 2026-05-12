@@ -1,12 +1,21 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
     <div class="container">
+        <!-- Brand link that returns the admin back to the home page. -->
         <a class="navbar-brand" href="/">Famous Quotes Admin</a>
+
         <div class="collapse navbar-collapse">
             <ul class="navbar-nav me-auto">
+                <!-- Navigation link to the admin home page. -->
                 <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+
+                <!-- Navigation link to the authors page. -->
                 <li class="nav-item"><a class="nav-link" href="/authors">Authors</a></li>
+
+                <!-- Navigation link to the quotes page. -->
                 <li class="nav-item"><a class="nav-link" href="/quotes">Quotes</a></li>
             </ul>
+
+            <!-- Logout button that destroys the session and redirects to /login. -->
             <a href="/logout" class="btn btn-outline-light">Logout</a>
         </div>
     </div>

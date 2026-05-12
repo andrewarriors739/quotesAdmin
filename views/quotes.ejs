@@ -8,11 +8,13 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <!-- Shared navigation bar partial. -->
     <%- include('partials/navbar') %>
 
     <div class="container">
         <h1>Quotes</h1>
 
+        <!-- Loops through every quote and shows Update and Delete links for each record. -->
         <% for (let i of quotes) { %>
             <a href="/updateQuote?quoteId=<%=i.quoteId%>">Update</a>
             <a href="/deleteQuote?quoteId=<%=i.quoteId%>">Delete</a>
